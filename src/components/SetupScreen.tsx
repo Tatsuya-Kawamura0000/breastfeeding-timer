@@ -8,6 +8,7 @@ interface SetupScreenProps {
   onSave: (timestamp: number) => void;
   onCancel?: () => void;
   title?: string;
+  subtitle?: string;
 }
 
 export function SetupScreen({
@@ -15,7 +16,8 @@ export function SetupScreen({
   initialMinutes,
   onSave,
   onCancel,
-  title = "授乳タイマー"
+  title = "授乳タイマー",
+  subtitle = "前回授乳時間を設定してください"
 }: SetupScreenProps) {
   const [hours, setHours] = useState('00');
   const [minutes, setMinutes] = useState('00');
@@ -42,7 +44,7 @@ export function SetupScreen({
   return (
     <div className="container">
       <h1 className="title">{title}</h1>
-      <p className="subtitle">前回授乳時間を設定してください</p>
+      <p className="subtitle">{subtitle}</p>
       
       <div className="flex-1" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <TimePicker 

@@ -46,6 +46,7 @@ function App() {
     return (
       <SetupScreen
         title="基準時間を修正"
+        subtitle="授乳時間を設定してください"
         initialHours={String(d.getHours()).padStart(2, '0')}
         initialMinutes={String(d.getMinutes()).padStart(2, '0')}
         onSave={handleEditBaseTime}
