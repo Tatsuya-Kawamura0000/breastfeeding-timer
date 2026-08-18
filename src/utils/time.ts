@@ -32,6 +32,20 @@ export function getNextNormalFeedingTime(baseTime: number, now: number): number 
   return nextTime;
 }
 
+/**
+ * Returns the most recent scheduled feeding time on the normal 4-hour cycle.
+ * If the configured base time has not arrived yet, it remains the best value
+ * to show when editing.
+ */
+export function getLatestNormalFeedingTime(baseTime: number, now: number): number {
+  if (now < baseTime) {
+    return baseTime;
+  }
+
+  const intervalsPassed = Math.floor((now - baseTime) / FOUR_HOURS_MS);
+  return baseTime + intervalsPassed * FOUR_HOURS_MS;
+}
+
 export function calculateState(data: AppData, now: number): AppData {
   if (!data.isInitialized || data.baseTime === null) {
     return data;

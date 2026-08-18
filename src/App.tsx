@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAppStorage } from './hooks/useAppStorage';
 import { SetupScreen } from './components/SetupScreen';
 import { MainScreen } from './components/MainScreen';
-import { activateSixHourMode } from './utils/time';
+import { activateSixHourMode, getLatestNormalFeedingTime } from './utils/time';
 
 function App() {
   const { data, setData } = useAppStorage();
@@ -36,7 +36,13 @@ function App() {
   }
 
   if (isEditingBaseTime) {
-    const d = new Date(data.baseTime || Date.now());
+    // Show the latest feeding time rather than the original base time.
+    // For example, when 17:00 has passed and the next time is 21:00,
+    // the picker starts at 17:00.
+    const initialTime = data.baseTime === null
+      ? Date.now()
+      : getLatestNormalFeedingTime(data.baseTime, Date.now());
+    const d = new Date(initialTime);
     return (
       <SetupScreen
         title="基準時間を修正"
