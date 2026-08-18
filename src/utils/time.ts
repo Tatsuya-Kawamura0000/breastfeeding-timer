@@ -1,0 +1,84 @@
+export type AppData = {
+  isInitialized: boolean;
+  baseTime: number | null; // Timestamp
+  isSixHourMode: boolean;
+  sixHourNextTime: number | null; // Timestamp
+};
+
+export const defaultAppData: AppData = {
+  isInitialized: false,
+  baseTime: null,
+  isSixHourMode: false,
+  sixHourNextTime: null,
+};
+
+export const FOUR_HOURS_MS = 4 * 60 * 60 * 1000;
+export const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+export const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+
+export function getNextNormalFeedingTime(baseTime: number, now: number): number {
+  if (now < baseTime) {
+    return baseTime;
+  }
+  
+  const diff = now - baseTime;
+  const intervalsPassed = Math.floor(diff / FOUR_HOURS_MS);
+  let nextTime = baseTime + (intervalsPassed + 1) * FOUR_HOURS_MS;
+  
+  if (nextTime <= now) {
+    nextTime += FOUR_HOURS_MS;
+  }
+  
+  return nextTime;
+}
+
+export function calculateState(data: AppData, now: number): AppData {
+  if (!data.isInitialized || data.baseTime === null) {
+    return data;
+  }
+
+  const newData = { ...data };
+
+  if (newData.isSixHourMode && newData.sixHourNextTime !== null) {
+    if (now >= newData.sixHourNextTime) {
+      newData.baseTime = newData.sixHourNextTime;
+      newData.isSixHourMode = false;
+      newData.sixHourNextTime = null;
+    }
+  }
+
+  return newData;
+}
+
+export function activateSixHourMode(data: AppData, now: number): AppData {
+  if (!data.isInitialized || data.baseTime === null || data.isSixHourMode) {
+    return data;
+  }
+
+  const normalNext = getNextNormalFeedingTime(data.baseTime, now);
+  const sixHourNext = normalNext + TWO_HOURS_MS;
+
+  return {
+    ...data,
+    isSixHourMode: true,
+    sixHourNextTime: sixHourNext,
+  };
+}
+
+export function formatTime(timestamp: number): string {
+  const d = new Date(timestamp);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+export function createDateFromTime(hours: number, minutes: number, now: number): number {
+  const d = new Date(now);
+  d.setHours(hours, minutes, 0, 0);
+  
+  let ts = d.getTime();
+  if (ts - now > 12 * 60 * 60 * 1000) {
+    ts -= 24 * 60 * 60 * 1000;
+  }
+  return ts;
+}
