@@ -32,6 +32,14 @@ export function getNextNormalFeedingTime(baseTime: number, now: number): number 
   return nextTime;
 }
 
+export function getScheduledFeedingTimes(nextFeedingTime: number): number[] {
+  return [
+    nextFeedingTime + FOUR_HOURS_MS,
+    nextFeedingTime + FOUR_HOURS_MS * 2,
+  ];
+}
+
+
 /**
  * Returns the most recent scheduled feeding time on the normal 4-hour cycle.
  * If the configured base time has not arrived yet, it remains the best value
