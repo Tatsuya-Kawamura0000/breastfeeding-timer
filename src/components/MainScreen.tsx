@@ -42,33 +42,32 @@ if (data.isSixHourMode && data.sixHourNextTime !== null) {
       <div className="flex-1 time-display">
   <div className="next-feeding-area">
     <div className="next-feeding-main">
-      {/* Baby bottle icon */}
+  <div className="next-feeding-info">
+    <div className="next-feeding-label">
+      <span>次の授乳</span>
       <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="44"
-        height="44"
-        viewBox="0 0 64 64"
-        fill="none"
-        stroke="var(--primary-color)"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        role="img"
-        aria-label="哺乳瓶"
-      >
-        <path d="M25 8h14v8l5 5v29a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V21l5-5V8Z" />
-        <path d="M25 8h14" />
-        <path d="M20 26h24" />
-        <path d="M25 35h14" />
-        <path d="M25 43h14" />
-        <path d="M30 16h4" />
-      </svg>
-
-      <div className="next-feeding-info">
-        <div className="time-label">次の授乳</div>
-        <div className="time-value">{nextTimeDisplay}</div>
-      </div>
+  className="bottle-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="var(--primary-color)"
+  strokeWidth="1.8"
+  strokeLinecap="round"
+  strokeLinejoin="round"
+  role="img"
+  aria-label="哺乳瓶"
+>
+  <path d="M9 3h6" />
+  <path d="M10 3v3l-2 2v10a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3V8l-2-2V3" />
+  <path d="M8 10h8" />
+  <path d="M10 14h4" />
+  <path d="M10 17h4" />
+</svg>
     </div>
+
+    <div className="time-value">{nextTimeDisplay}</div>
+  </div>
+</div>
 
     <div className="scheduled-box">
       <div className="scheduled-title">予定</div>
