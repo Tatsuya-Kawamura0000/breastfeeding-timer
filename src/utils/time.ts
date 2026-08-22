@@ -33,10 +33,20 @@ export function getNextNormalFeedingTime(baseTime: number, now: number): number 
 }
 
 export function getScheduledFeedingTimes(nextFeedingTime: number): number[] {
-  return [
-    nextFeedingTime + FOUR_HOURS_MS,
-    nextFeedingTime + FOUR_HOURS_MS * 2,
-  ];
+  const scheduledTimes: number[] = [];
+
+  // 次の授乳時刻から4時間後を起点にする
+  let scheduledTime = nextFeedingTime + FOUR_HOURS_MS;
+
+  // 「次の授乳時刻から24時間以内」の予定をすべて追加
+  const endTime = nextFeedingTime + 24 * 60 * 60 * 1000 - 1;
+
+  while (scheduledTime <= endTime) {
+    scheduledTimes.push(scheduledTime);
+    scheduledTime += FOUR_HOURS_MS;
+  }
+
+  return scheduledTimes;
 }
 
 

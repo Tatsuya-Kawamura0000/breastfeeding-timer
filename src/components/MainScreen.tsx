@@ -11,6 +11,7 @@ interface MainScreenProps {
 
 export function MainScreen({ data, onEditBaseTime, onActivateSixHourMode }: MainScreenProps) {
   const [showDialog, setShowDialog] = useState(false);
+  const [showAllScheduledTimes, setShowAllScheduledTimes] = useState(false);
 
   // Determine what time to display
   let nextTimeDisplay = '';
@@ -29,6 +30,10 @@ if (data.isSixHourMode && data.sixHourNextTime !== null) {
   const normalNext = getNextNormalFeedingTime(data.baseTime, Date.now());
   scheduledTimes = getScheduledFeedingTimes(normalNext);
 }
+
+  const visibleScheduledTimes = showAllScheduledTimes
+   ? scheduledTimes
+   : scheduledTimes.slice(0, 2);
 
   const handleConfirmSixHour = () => {
     setShowDialog(false);
@@ -69,15 +74,20 @@ if (data.isSixHourMode && data.sixHourNextTime !== null) {
   </div>
 </div>
 
-    <div className="scheduled-box">
-      <div className="scheduled-title">予定</div>
+    <div
+  className="scheduled-box"
+  onClick={() => setShowAllScheduledTimes((current) => !current)}
+  role="button"
+  tabIndex={0}
+>
+  <div className="scheduled-title">予定</div>
 
-      {scheduledTimes.map((time) => (
-        <div className="scheduled-time" key={time}>
-          {formatTime(time)}
-        </div>
-      ))}
+  {visibleScheduledTimes.map((time) => (
+    <div className="scheduled-time" key={time}>
+      {formatTime(time)}
     </div>
+  ))}
+</div>
   </div>
 
   {data.isSixHourMode && (
