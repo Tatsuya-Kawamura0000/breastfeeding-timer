@@ -97,6 +97,19 @@ export function activateSixHourMode(data: AppData, now: number): AppData {
   };
 }
 
+export function deactivateSixHourMode(data: AppData): AppData {
+  if (!data.isInitialized || !data.isSixHourMode || data.sixHourNextTime === null) {
+    return data;
+  }
+
+  return {
+    ...data,
+    baseTime: data.sixHourNextTime - TWO_HOURS_MS,
+    isSixHourMode: false,
+    sixHourNextTime: null,
+  };
+}
+
 export function formatTime(timestamp: number): string {
   const d = new Date(timestamp);
   const hh = String(d.getHours()).padStart(2, '0');

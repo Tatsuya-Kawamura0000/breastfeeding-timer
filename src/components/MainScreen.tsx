@@ -7,11 +7,13 @@ interface MainScreenProps {
   data: AppData;
   onEditBaseTime: () => void;
   onActivateSixHourMode: () => void;
+  onDeactivateSixHourMode: () => void;
 }
 
-export function MainScreen({ data, onEditBaseTime, onActivateSixHourMode }: MainScreenProps) {
+export function MainScreen({ data, onEditBaseTime, onActivateSixHourMode, onDeactivateSixHourMode,}: MainScreenProps) {
   const [showDialog, setShowDialog] = useState(false);
   const [showAllScheduledTimes, setShowAllScheduledTimes] = useState(false);
+  const [showDeactivateDialog, setShowDeactivateDialog] = useState(false);
 
   // Determine what time to display
   let nextTimeDisplay = '';
@@ -91,11 +93,15 @@ if (data.isSixHourMode && data.sixHourNextTime !== null) {
   </div>
 
   {data.isSixHourMode && (
-    <div className="mode-badge">
-      <Moon size={18} />
-      6時間モード中
-    </div>
-  )}
+  <button
+    className="mode-badge"
+    onClick={() => setShowDeactivateDialog(true)}
+    type="button"
+  >
+    <Moon size={18} />
+    6時間モード中
+  </button>
+)}
 </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
@@ -128,6 +134,42 @@ if (data.isSixHourMode && data.sixHourNextTime !== null) {
           </div>
         </div>
       )}
+
+      {showDeactivateDialog && (
+        <div className="dialog-overlay">
+         <div className="dialog-content">
+           <h3 style={{ marginBottom: '16px' }}>6時間モードを解除しますか？</h3>
+           <p style={{ opacity: 0.8, marginBottom: '24px' }}>
+             次の授乳:{' '}
+             <strong>
+              {data.sixHourNextTime !== null
+               ? formatTime(data.sixHourNextTime - 2 * 60 * 60 * 1000)
+               : ''}
+             </strong>
+          </p>
+
+      <div className="dialog-actions">
+        <button
+          className="btn btn-primary"
+           onClick={() => {
+             setShowDeactivateDialog(false);
+             onDeactivateSixHourMode();
+            }}
+           >
+            はい
+           </button>
+
+           <button
+             className="btn btn-outline"
+             onClick={() => setShowDeactivateDialog(false)}
+           >
+            キャンセル
+           </button>
+          </div>
+         </div>
+        </div>
+      )}
+
     </div>
   );
 }

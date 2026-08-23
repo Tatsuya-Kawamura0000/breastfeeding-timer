@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAppStorage } from './hooks/useAppStorage';
 import { SetupScreen } from './components/SetupScreen';
 import { MainScreen } from './components/MainScreen';
-import { activateSixHourMode, getLatestNormalFeedingTime } from './utils/time';
+import { activateSixHourMode, deactivateSixHourMode, getLatestNormalFeedingTime } from './utils/time';
 
 function App() {
   const { data, setData } = useAppStorage();
@@ -30,6 +30,10 @@ function App() {
   const handleActivateSixHourMode = () => {
     setData((current) => activateSixHourMode(current, Date.now()));
   };
+
+  const handleDeactivateSixHourMode = () => {
+  setData((current) => deactivateSixHourMode(current));
+};
 
   if (!data.isInitialized) {
     return <SetupScreen onSave={handleInitialSetup} />;
@@ -60,6 +64,7 @@ function App() {
       data={data} 
       onEditBaseTime={() => setIsEditingBaseTime(true)} 
       onActivateSixHourMode={handleActivateSixHourMode} 
+      onDeactivateSixHourMode={handleDeactivateSixHourMode}
     />
   );
 }
